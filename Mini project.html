@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitFuel Labs - Custom Diet Matrix</title>
+    <!-- Modern Tech & Fitness Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* DESIGN RESET & VARIABLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --bg-dark: #121214;       /* Deep Charcoal */
+            --card-dark: #1a1a1e;     /* Solid Grey/Black */
+            --lime: #ccff00;          /* Electric Lime Green */
+            --coral: #ff4500;         /* Athletic Coral Red */
+            --text-light: #ffffff;
+            --text-muted: #9fa4b0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        .highlight-lime {
+            color: var(--lime);
+        }
+
+        .highlight-coral {
+            color: var(--coral);
+        }
+
+        /* SPORTS ANIMATIONS */
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fillBar {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+
+        /* NAVIGATION HEADER */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: rgba(18, 18, 20, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #26262b;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 30px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--lime);
+        }
+
+        /* HIGH-ENERGY HERO SECTION */
+        .hero {
+            height: 75vh;
+            background: linear-gradient(to right, rgba(18,18,20,0.95), rgba(18,18,20,0.6)), 
+                        url('https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1200&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 0 8%;
+        }
+
+        .hero-content {
+            max-width: 650px;
+            animation: slideInLeft 1s ease-out;
+        }
+
+        .hero-content h1 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 64px;
+            font-weight: 900;
+            line-height: 1.1;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .hero-content p {
+            font-size: 16px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 35px;
+        }
+
+        .btn-sporty {
+            background-color: var(--lime);
+            color: #000;
+            text-decoration: none;
+            padding: 14px 35px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 18px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: inline-block;
+            transition: 0.3s ease;
+            border: none;
+            box-shadow: 0 5px 15px rgba(204, 255, 0, 0.3);
+        }
+
+        .btn-sporty:hover {
+            background-color: var(--text-light);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2);
+        }
+
+        /* NUTRITION MATRIX GRID */
+        .section-title {
+            text-align: center;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 42px;
+            font-weight: 900;
+            margin: 60px 0 40px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .matrix-container {
+            padding: 0 8% 60px 8%;
+        }
+
+        .matrix-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .matrix-card {
+            background-color: var(--card-dark);
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid #26262b;
+            transition: 0.3s ease;
+        }
+
+        .matrix-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .matrix-info {
+            padding: 25px;
+        }
+
+        .matrix-info h3 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 24px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .matrix-info p {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        /* Progress Bars For Macros */
+        .macro-bars {
+            margin-bottom: 25px;
+        }
+
+        .bar-group {
+            margin-bottom: 10px;
+        }
+
+        .bar-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        .bar-bg {
+            background-color: #2b2b30;
+            height: 6px;
+            border-radius: 3px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 3px;
+        }
+
+        /* Action Button Inside Card */
+        .select-plan-btn {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            background-color: transparent;
+            border: 2px solid var(--coral);
+            color: var(--text-light);
+            padding: 11px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 16px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        /* Hover States */
+        .matrix-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--lime);
+            box-shadow: 0 10px 20px rgba(204, 255, 0, 0.1);
+        }
+
+        .select-plan-btn:hover {
+            background-color: var(--coral);
+            box-shadow: 0 5px 15px rgba(255, 69, 0, 0.4);
+        }
+
+        /* ATHLETE TRANSFORMATIONS (REVIEWS) */
+        .reviews-section {
+            background-color: #0b0b0d;
+            padding: 60px 8%;
+            border-top: 1px solid #26262b;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 25px;
+            margin-bottom: 45px;
+        }
+
+        .review-card {
+            background-color: var(--card-dark);
+            padding: 30px;
+            border-left: 4px solid var(--lime);
+        }
+
+        .stat-badge {
+            display: inline-block;
+            background-color: rgba(204, 255, 0, 0.1);
+            color: var(--lime);
+            padding: 3px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .review-card p {
+            font-size: 14px;
+            color: #d1d5db;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .athlete-name {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-light);
+        }
+
+        /* Input Feedback Form */
+        .add-review-box {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--card-dark);
+            padding: 35px;
+            border: 1px solid #26262b;
+        }
+
+        .add-review-box h4 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 22px;
+            text-align: center;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .fitness-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .fitness-form input, .fitness-form textarea {
+            background-color: var(--bg-dark);
+            border: 1px solid #32323a;
+            padding: 12px;
+            color: white;
+            outline: none;
+        }
+
+        .fitness-form input:focus, .fitness-form textarea:focus {
+            border-color: var(--lime);
+        }
+
+        .btn-submit-fitness {
+            background-color: transparent;
+            border: 1px solid var(--lime);
+            color: var(--lime);
+            padding: 12px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 16px;
+            font-weight: 900;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-submit-fitness:hover {
+            background-color: var(--lime);
+            color: black;
+        }
+
+        /* POP-UP INTERACTIVE FORM MODAL */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(10, 10, 12, 0.96);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.4s;
+            z-index: 1000;
+        }
+
+        .modal-overlay:target {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-box {
+            background-color: var(--card-dark);
+            border: 2px solid var(--lime);
+            padding: 35px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            box-shadow: 0 0 30px rgba(204, 255, 0, 0.15);
+            transform: scale(0.7);
+            transition: 0.4s;
+        }
+
+        .modal-overlay:target .modal-box {
+            transform: scale(1);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 30px;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .close-btn:hover {
+            color: var(--lime);
+        }
+
+        .modal-box h2 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 26px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .modal-box p {
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+
+        .calculator-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .input-row .input-group {
+            flex: 1;
+        }
+
+        .input-group label {
+            font-size: 11px;
+            color: var(--lime);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .input-group input, .input-group select {
+            background-color: var(--bg-dark);
+            border: 1px solid #32323a;
+            padding: 11px;
+            color: white;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            border-color: var(--coral);
+        }
+
+        .btn-lock-macro {
+            background-color: var(--lime);
+            color: black;
+            border: none;
+            padding: 13px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 18px;
+            font-weight: 900;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: 10px;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation Header -->
+    <header>
+        <div class="logo">FITFUEL <span class="highlight-lime">LABS</span></div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#blueprints">Matrices</a>
+            <a href="#transformations">Athletes</a>
+        </nav>
+    </header>
+
+    <!-- Athletic Hero Banner Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>STOP GUESSING CALORIES.<br>LOCK YOUR <span class="highlight-lime">BLUEPRINT.</span></h1>
+            <p>Gym lagana kafi nahi, jab tak aapke macros accurate na hon. Apne body type ke hisab se exact nutrition plan locked karein aur customized calculation dashboard ke liye niche explore karein.</p>
+            <a href="#blueprints" class="btn-sporty">Explore Protocols</a>
+        </div>
+    </section>
+
+    <!-- Calorie & Diet Matrices Section -->
+    <h2 class="section-title" id="blueprints">Macro <span class="highlight-coral">Protocols</span></h2>
+    <section class="matrix-container">
+        <div class="matrix-grid">
+            
+            <!-- Plan 1 -->
+            <div class="matrix-card">
+                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600&auto=format&fit=crop" alt="The Shred Matrix">
+                <div class="matrix-info">
+                    <h3>The Shred Matrix (Low-Carb)</h3>
+                    <p>Aggressive fat loss aur extreme muscle definition ke liye tailored high-protein protocol program.</p>
+                    <div class="macro-bars">
+                        <div class="bar-group">
+                            <div class="bar-label"><span>Protein</span><span>50%</span></div>
+                            <div class="bar-bg"><div class="bar-fill" style="background-color: var(--lime); width: 50%;"></div></div>
+                        </div>
+                        <div class="bar-group">
+                            <div class="bar-label"><span>Fats</span><span>35%</span></div>
+                            <div class="bar-bg"><div class="bar-fill" style="background-color: #fff; width: 35%;"></div></div>
+                        </div>
+                        <div class="bar-group">
+                            <div class="bar-label"><span>Carbs</span><span>15%</span></div>
+                            <div class="bar-bg"><div class="bar-fill" style="background-color: var(--coral); width: 15%;"></div></div>
+                        </div>
+                    </div>
+                    <a href="#calculator-modal" class="select-plan-btn">Generate This Blueprint</a>
+                </div>
+            </div>
+
+            <!-- Plan 2 -->
+            <div class="matrix-card">
+                <img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?q=80&w=600&auto=format&fit=crop" alt="Hypertrophy Fuel">
+                <div class="matrix-info">
+                    <h3>Hypertrophy Fuel (Lean Bulk)</h3>
+                    <p>Clean complex carbs aur amino profiles jo strength increase karne aur hard muscle mass build karne ke liye hain.</p>
+                    <div class="macro-bars">
+                        <div class="bar-group">
+                            <div class="bar-label"><span>Protein</span><span>40%</span></div>
+                            <div class="bar-bg"><div class="bar-fill" style="background-color: var(--lime); width: 40%;"></div></div>
+                        </div>
+                        <div class="bar-group">
+                            <div class="bar-label"><span>Carbs</span><span>45%</span></div>
+                            <div class="bar-bg"><div class="bar-fill" style="background-color: #fff; width: 45%;"></div></div>
+                        </div>
+                        <div class="bar-group">
+                            <div class="bar-label"><span>Fats</span><span>15%</span></div>
+                            <div class="bar-bg"><div class="bar-fill" style="background-color: var(--coral); width: 15%;"></div></div>
+                        </div>
+                    </div>
+                    <a href="#calculator-modal" class="select-plan-btn">Generate This Blueprint</a>
+                </div>
+            </div>
+
+            <!-- Plan 3 -->
+            <div class="matrix-card">
+                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=600&auto=format&fit=crop" alt="Lean Vegan Blueprint">
+                <div class="matrix-info">
+                    <h3>Lean Vegan Blueprint</h3>
+                    <p>Pure plant-based whole foods plan jo stamina boost karne aur clean organ health optimization ke liye complete hai.</p>
+                    <div class="macro-bars">
+                        <div class="bar-group">
+                            <div class="bar-label"><span>Carbs</span><span>50%</span></div>
+                            <div class="bar-bg"><div class="bar-fill" style="background-color: #fff; width: 50%;"></div></div>
+                        </div>
+                        <div class="bar-group">
+                            <div class="bar-label"><span>Protein</span><span>30%</span></div>
+                            <div class="bar-bg"><div class="bar-fill" style="background-color: var(--lime); width: 30%;"></div></div>
+                        </div>
+                        <div class="bar-group">
+                            <div class="bar-label"><span>Fats</span><span>20%</span></div>
+                            <div class="bar-bg"><div class="bar-fill" style="background-color: var(--coral); width: 20%;"></div></div>
+                        </div>
+                    </div>
+                    <a href="#calculator-modal" class="select-plan-btn">Generate This Blueprint</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Transformations Testimonials Section -->
+    <h2 class="section-title" id="transformations">Athlete <span class="highlight-lime">Logs</span></h2>
+    <section class="reviews-section">
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="stat-badge">Down 8kg Fat</div>
+                <p>"Mene Shred Matrix blueprint locked kiya tha. My recovery time was incredible aur stamina drop nahi hua pure cut ke dauran!"</p>
+                <div class="athlete-name">// Haris Majeed</div>
+            </div>
+            <div class="review-card">
+                <div class="stat-badge">+4kg Lean Muscle</div>
+                <p>"Hypertrophy Fuel plan works like magic. Gaining process mein clean carb source track karna ab mere liye bohot easy ho chuka hai."</p>
+                <div class="athlete-name">// Zain Jamil</div>
+            </div>
+            <div class="review-card">
+                <div class="stat-badge">Endurance Boost</div>
+                <p>"Plant-based parameters set kar ke mera digestion system clean ho gaya. Highly recommended for el
